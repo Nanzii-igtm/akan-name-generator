@@ -7,13 +7,13 @@
 The Akan Name Generator is a web application that takes a user's birthday and gender, then calculates and displays their Akan name. Akan names are derived from Ghanian culture where children are given names based on the day of the week they were born. This project uses HTML, CSS, and JavaScript to implement the day-of-week formula and DOM manipulation.
 
 ## Setup/Installation Requirements
-* Clone this repository to your desktop: git clone https://github.com/YourUsername/Akan-Generator.git
+* Clone this repository to your desktop: git clone https://github.com/Nanzii-igtm/akan-name-generator
 * Navigate to the top level of the directory: cd Akan-Name-Generator
 * Open index.html in your browser or use Live Server in VS Code
 * No additional dependencies or servers required
 
 ## Live Site
-View site here: https://YourUsername.github.io/Akan-Name-Generator/
+View site here: https://nanzii-igtm.github.io/akan-name-generator/
 
 ## Behavior Driven Development (BDD)
 

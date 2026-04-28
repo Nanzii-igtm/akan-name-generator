@@ -19,7 +19,7 @@ View site here: https://nanzii-igtm.github.io/akan-name-generator/
 
 | Behavior | Input Example | Output Example |
 | --- | --- | --- |
-| User enters a valid birthdate and selects male gender | Date: 1995-09-21, Gender: Male | Your Akan name is Kofi! You were born on a Thursday. |
+|  The User enters a valid birthdate and selects male gender | Date: 1995-09-21, Gender: Male | Your Akan name is Kofi! You were born on a Thursday. |
 | User enters a valid birthdate and selects female gender | Date: 1995-09-21, Gender: Female | Your Akan name is Afua! You were born on a Friday. |
 | User submits form without selecting gender | Date: 1995-09-21, Gender: None | Alert: "Please select your gender" |
 | User enters an invalid day > 31 | Date: 2020-02-32 | Alert: "Invalid date: Day must be between 1 and 31" |

@@ -8,7 +8,7 @@ The Akan Name Generator is a web application that takes a user's birthday and ge
 
 ## Setup/Installation Requirements
 * Clone this repository to your desktop: git clone https://github.com/Nanzii-igtm/akan-name-generator
-* Navigate to the top level of the directory: cd Akan-Name-Generator
+* Navigate to the top of the directory: cd Akan-Name-Generator
 * Open index.html in your browser or use Live Server in VS Code
 * No additional dependencies or servers required
 

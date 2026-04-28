@@ -1,0 +1,74 @@
+const maleNames = ["Kwasi", "Kwadwo", "Kwabena", "Kwaku", "Yaw", "Kofi", "Kwame"];
+const femaleNames = ["Akosua", "Adwoa", "Abenaa", "Akua", "Yaa", "Afua", "Ama"];
+
+// Event listener for form submission in order to calculate Akan name based on birth
+document.getElementById("akanForm").addEventListener("submit", function(e) {
+    event.preventDefault();
+    
+    // Get user input values
+    const birthdate = document.getElementById("birthdate").value;
+    const gender = document.querySelector('input[name="gender"]:checked');
+    const resultDiv = document.getElementById("result");
+    
+    // Send an  Alert if gender not selected
+    if (!gender) {
+        alert("Please select your gender!");
+        return;
+    }
+ 
+    // only input realistic dates
+    const date = new Date(birthdate);
+      if (isNaN(date.getTime())) {
+        alert("Invalid date format. Please enter a valid date.");
+        return;
+      }
+
+    //   Extract day, month, and year from the date object
+    const DD = date.getDate();
+    const MM = date.getMonth() + 1; // JS months are 0-11
+    const YYYY = date.getFullYear();
+    
+    //Validate if day lies from 1-31, month 1-12
+    if (DD < 1 || DD > 31) {
+        alert("Invalid date: Day must be between 1 and 31");
+        return;
+    }
+    if (MM < 1 || MM > 12) {
+        alert("Invalid date: Month must be between 1 and 12");
+        return;
+    }
+    
+    // Validate year to be between 1900 and current year
+    if (YYYY < 1900 || YYYY > new Date().getFullYear()) {
+        alert("Invalid date: Year must be between 1900 and the current year");
+        return;
+    }
+
+    // Calculate day of week
+    // math.floor is used to round down to the nearest whole number
+    // CC is the century (first two digits of the year), YY is the year within the century (last two digits)    
+    const CC = Math.floor(YYYY / 100);
+    const YY = YYYY % 100;
+    
+    // calcuate what day of the week a date was
+    const dayOfWeek = Math.floor( 
+        ( (CC/4) - 2*CC - 1 + (5*YY/4) + (26*(MM+1)/10) + DD ) % 7
+    );
+    
+    // Handle negative values for dayOfWeek
+    const d = ((dayOfWeek % 7) + 7) % 7;
+    
+    // Get Akan name
+    const akanName = gender.value === "male"? maleNames[d] : femaleNames[d];
+    
+    //Display result 
+    resultDiv.textContent = `Your Akan name is ${akanName}! You were born on a ${["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d]}.`;
+    resultDiv.classList.add("show");
+});
+
+// Clear form and hide result
+    document.getElementById("clearBtn").addEventListener("click", function() {
+    document.getElementById("akanForm").reset();
+    document.getElementById("result").classList.remove("show");
+    document.getElementById("result").textContent = "";
+});

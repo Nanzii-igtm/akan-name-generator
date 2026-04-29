@@ -20,7 +20,7 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
  
     // only input realistic dates
     // if converting the date to a number failed then the date will be invalid
-    // javascript validates real calendar dates
+    // javascript validates real calendar dates, isNaN checks if the date is valid
     // if you put a leap year date on a non-leap year print invalid date
       const date = new Date(birthdate);
       if (isNaN(date.getTime())) {

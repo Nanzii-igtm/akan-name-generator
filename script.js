@@ -57,6 +57,8 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
     const YY = YYYY % 100;
     
     // calcuate what day of the week a date was
+    // converts year, month and day into numbers and ensures the result is a whole number
+    // determines the day of the week for the user's birthdate using Zeller's Congruence 
     const dayOfWeek = Math.floor( 
         ( (CC/4) - 2*CC - 1 + (5*YY/4) + (26*(MM+1)/10) + DD ) % 7
     );

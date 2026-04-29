@@ -1,7 +1,8 @@
 const maleNames = ["Kwasi", "Kwadwo", "Kwabena", "Kwaku", "Yaw", "Kofi", "Kwame"];
 const femaleNames = ["Akosua", "Adwoa", "Abenaa", "Akua", "Yaa", "Afua", "Ama"];
 
-// Event listener for form submission in order to calculate Akan name based on birth
+// Event listener listens to any action that the user does
+// event.preventDefault() is used to stop the form from submitting and refreshing the page, allowing us to handle the form data with JavaScript instead.    
 document.getElementById("akanForm").addEventListener("submit", function(e) {
     event.preventDefault();
     
@@ -19,7 +20,9 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
  
     // only input realistic dates
     // if converting the date to a number failed then the date will be invalid
-    const date = new Date(birthdate);
+    // javascript validates real calendar dates
+    // if you put a leap year date on a non-leap year print invalid date
+      const date = new Date(birthdate);
       if (isNaN(date.getTime())) {
         alert("Invalid date format. Please enter a valid date.");
         return;

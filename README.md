@@ -1,7 +1,7 @@
 # Akan Name Generator
 
 #### By Nanu Kagezi
-#### Moringa School - IP2 JavaScript Week 4
+#### Moringa School - JavaScript Week 4
 
 ## Description
 The Akan Name Generator is a web application that takes a user's birthday and gender, then calculates and displays their Akan name. Akan names are derived from Ghanian culture where children are given names based on the day of the week they were born. This project uses HTML, CSS, and JavaScript to implement the day-of-week formula and DOM manipulation.
@@ -29,17 +29,17 @@ View site here: https://nanzii-igtm.github.io/akan-name-generator/
 | User clicks Clear button after getting result | Click Clear | Form resets, result section hides |
 
 ## Known Bugs
-* No known bugs at this time. Tested on Chrome and Firefox.
+* No known bugs at this time. Tested on Chrome and Edge
 
 ## Technologies Used
-* HTML5 - Page structure and form elements
-* CSS3 - Styling, layout, and responsive design  
+* HTML - Page structure and form elements
+* CSS- Styling, layout, and responsive design  
 * JavaScript - Form validation, date calculation, DOM manipulation
 * Git - Version control
 * GitHub Pages - Deployment
 
 ## Support and Contact Details
-If you run into any issues or have questions, ideas or concerns, please contact me at your.email@example.com
+If you run into any issues or have questions, ideas or concerns, please contact me at gezniwasu354@gmail.com
 
 ## License
 MIT License

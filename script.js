@@ -6,8 +6,9 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
     event.preventDefault();
     
     // Get user input values
-    const birthdate = document.getElementById("birthdate").value;
+    const birthdate = document.getElementById("birthdate").value; 
     const gender = document.querySelector('input[name="gender"]:checked');
+    // checked will return the selected button - it would return male evn if female is picked
     const resultDiv = document.getElementById("result");
     
     // Send an  Alert if gender not selected
@@ -17,6 +18,7 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
     }
  
     // only input realistic dates
+    // if converting the date to a number failed then the date will be invalid
     const date = new Date(birthdate);
       if (isNaN(date.getTime())) {
         alert("Invalid date format. Please enter a valid date.");
@@ -45,8 +47,9 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
     }
 
     // Calculate day of week
-    // math.floor is used to round down to the nearest whole number
-    // CC is the century (first two digits of the year), YY is the year within the century (last two digits)    
+    // math.floor is used to round down to the nearest whole number and remove decimals
+    // CC is the century (first two digits of the year), YY is the year within the century (last two digits)
+        // YY- extract the last 2 digits as it would give the wrong year if we use full year
     const CC = Math.floor(YYYY / 100);
     const YY = YYYY % 100;
     
@@ -56,6 +59,9 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
     );
     
     // Handle negative values for dayOfWeek
+    // you may get a negative numbers outside 0-6
+    // adding 7 pushes it into that range and if it is negative it will be positive
+    // the second modulo ensures that if the result is 7, it wraps back to 0 and if it is too big it goes down
     const d = ((dayOfWeek % 7) + 7) % 7;
     
     // Get Akan name
@@ -67,6 +73,7 @@ document.getElementById("akanForm").addEventListener("submit", function(e) {
 });
 
 // Clear form and hide result
+// dollar sign enables you to add an element in a string
     document.getElementById("clearBtn").addEventListener("click", function() {
     document.getElementById("akanForm").reset();
     document.getElementById("result").classList.remove("show");
